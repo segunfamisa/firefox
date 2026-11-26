@@ -206,8 +206,14 @@ sealed class AppAction : Action {
         /** Updates [MessagingState.messages] with the given [messages]. */
         data class UpdateMessages(val messages: List<Message>) : MessagingAction()
 
-        /** Indicates the given [message] was clicked. */
-        data class MessageClicked(val message: Message) : MessagingAction()
+        /**
+         * Indicates the given [message] was clicked.
+         *
+         * @property message The message that was clicked
+         * @property consume When set to `true`, the message is also marked as consumed. Otherwise, the message is only
+         *   recorded to be pressed, and this means it may be eligible for display again.
+         */
+        data class MessageClicked(val message: Message, val consume: Boolean = true) : MessagingAction()
 
         /** Indicates the given [message] was dismissed. */
         data class MessageDismissed(val message: Message) : MessagingAction()

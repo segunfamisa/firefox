@@ -57,7 +57,7 @@ class MessagingMiddleware(
                 }
             }
 
-            is MessageClicked -> onMessageClicked(action.message, store)
+            is MessageClicked -> onMessageClicked(action.message, action.consume, store)
 
             is MessageDismissed -> onMessageDismissed(store, action.message)
 
@@ -165,16 +165,20 @@ class MessagingMiddleware(
 
     private fun onMessageClicked(
         message: Message,
+        consume: Boolean,
         store: AppStoreMiddlewareContext,
     ) {
         // Update Nimbus storage.
         coroutineScope.launch {
             controller.onMessageClicked(message)
         }
-        // Update app state.
-        val newMessages = removeMessage(store, message)
-        store.dispatch(UpdateMessages(newMessages))
-        consumeMessageToShowIfNeeded(store, message)
+
+        if (consume) {
+            // Update app state.
+            val newMessages = removeMessage(store, message)
+            store.dispatch(UpdateMessages(newMessages))
+            consumeMessageToShowIfNeeded(store, message)
+        }
     }
 
     private fun onMicrosurveyStarted(id: String) {

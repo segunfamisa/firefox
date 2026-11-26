@@ -65,7 +65,8 @@ class IPProtectionMessagingBinding(
     /** Registers message clicks and returns an intent to handle the action. */
     fun clickMessageAction(message: Message): Intent {
         val intent = nimbusController.getIntentForMessage(message)
-        appStore.dispatch(MessagingAction.MessageClicked(message))
+        // don't mark the message as consumed
+        appStore.dispatch(MessagingAction.MessageClicked(message = message, consume = false))
 
         return intent
     }
